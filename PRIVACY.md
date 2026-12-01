@@ -1,6 +1,6 @@
 # Privacy and Data Plan
 
-> This is a plan. The app does not exist yet and collects no data today.
+> The prototype has no server and no tracking. The herd and changes are stored only in the browser, and can be downloaded or deleted in the app. The rest of this page is the plan for future versions.
 
 ## Principles
 
@@ -8,7 +8,7 @@
 - Keep personal data on the user's phone by default.
 - Share anything only after clear consent, which can be withdrawn.
 
-## Planned data
+## Data in the planned full version
 
 | Data | Why | Where it stays | Public? |
 | --- | --- | --- | --- |

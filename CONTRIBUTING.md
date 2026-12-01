@@ -1,6 +1,6 @@
 # Contributing to Zhaiylym
 
-Thank you for your interest. The project is at concept stage, so the most useful contributions right now are ideas, corrections and local knowledge.
+Thank you for your interest. The project is a working prototype. See [docs/first-tasks.md](docs/first-tasks.md) for small tasks to start with.
 
 ## Ways to help
 
@@ -11,7 +11,7 @@ Thank you for your interest. The project is at concept stage, so the most useful
 ## How to submit a change
 
 1. Fork the repository and create a branch.
-2. Make one focused change.
+2. Make one focused change and run `npm test` and `npm run build`.
 3. Open a pull request that explains what changed and why.
 4. Say whether AI tools were used, and how you checked the result.
 5. A maintainer reviews it before merging.

@@ -12,7 +12,13 @@ Copyright remains with the project's contributors, and their work is released un
 | --- | --- | --- |
 | Bekzat Shaiyrgozha | [bekzatshaiyrgozha](https://github.com/bekzatshaiyrgozha) | Project maintainer |
 
-This is currently an individual project. New maintainers are added to this table with their own responsibilities.
+## Team members
+
+| Name | GitHub | Responsibility |
+| --- | --- | --- |
+| Azim Chingilbayev | [AzimPP1](https://github.com/AzimPP1) | To be confirmed |
+
+This is a team project. Each member describes their own responsibility here.
 
 ## Decisions
 
