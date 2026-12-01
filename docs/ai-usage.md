@@ -1,0 +1,10 @@
+# AI use
+
+| Part | Tool | What it did | How it was checked |
+| --- | --- | --- | --- |
+| Prototype code | Claude Code (Claude Opus 5.5) | Wrote the planner, interface and offline mode | Unit tests, production build, browser check at desktop and phone width, reload with the server stopped |
+| Research | Claude Code | Found sources, compared competitors, drafted the SWOT | Numbers compared with the linked pages and tables |
+| Translations | Claude Code | Wrote Kazakh and Russian text | Not yet reviewed by a team member |
+| Documents | Claude Code | Drafted the README and other files | Links checked |
+
+Team members add their own changes and reviews here.
