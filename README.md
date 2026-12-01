@@ -2,7 +2,9 @@
 
 Zhaiylym ("pasture" in Kazakh) is a free, open source grazing planner that works without internet. It helps herding families move animals between pastures so degraded land can rest and recover.
 
-> **Project status: working prototype.** The planner, offline mode and three languages work. The pastures on the map are fictional. Satellite data is planned and not connected yet.
+![Zhaiylym: 3D map of the Assy plateau with grazing zones](docs/images/app.jpg)
+
+> **Project status: working prototype.** One real area is included: the Assy plateau in Almaty Region, 26 × 20 km. Relief, satellite images, nine summers of vegetation data, rivers and peaks are real. The herd is an example. The zones are calculated by us and are **not legal pasture borders**. A rangeland specialist has not checked the model.
 
 ## Problem
 
@@ -12,9 +14,19 @@ Zhaiylym ("pasture" in Kazakh) is a free, open source grazing planner that works
 
 ## Solution
 
-1. The herder enters the herd and the region.
-2. Zhaiylym calculates how many days each pasture can feed that herd, using the official hectares-per-animal norm.
-3. It builds a rotation for the season, rests very poor land, and shows how many grazing days a repaired well would add.
+1. The herder sees the real plateau in 3D and enters the herd.
+2. Zhaiylym compares this summer's grass in each of 19 zones with that zone's own average for 2018–2026.
+3. It calculates how many days each zone can feed the herd, using the official hectares-per-animal norm, and rests zones with very little grass.
+4. It builds a season plan that goes to healthier and nearer zones first, and plays it on the map.
+5. It repeats the plan with the grass of every real summer since 2018, so the herder sees what a bad year would mean.
+
+The herder can always replace the satellite value with what they see on the ground.
+
+### Example
+
+A herd of 5,200 sheep, 560 cattle and 330 horses on the whole plateau, mountain steppe norm: the 140-day season is covered with the grass of 2026, but only **120 days** are covered with the grass of 2021. These animal numbers are an example, not a census.
+
+![The same herd with the grass of 2021: 20 days are missing](docs/images/bad-year.jpg)
 
 ## Who it is for
 
@@ -40,38 +52,46 @@ To try offline mode, run `npm run build` and `npm run preview`, open the page on
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Starts the app for development |
-| `npm test` | Runs the planner tests |
+| `npm test` | Runs the tests |
 | `npm run build` | Creates the production version |
 
 ## How the planner works
 
-`days = pasture area ÷ hectares the herd needs for a season × season length`
+`days = zone area ÷ hectares the herd needs for a season × season length`
 
-Hectares per animal come from Order No. 3-3/332 of the Minister of Agriculture of Kazakhstan, [amended by Order No. 394 in 2024](https://zakon.uchet.kz/rus/docs/V2400035462). Poor land uses the higher "degraded" norm. The prototype includes four of the order's rows. It is a planning aid, not official advice.
+Hectares per animal come from Order No. 3-3/332 of the Minister of Agriculture of Kazakhstan, [amended by Order No. 394 in 2024](https://zakon.uchet.kz/rus/docs/V2400035462), rows for the mountain pastures of Almaty Region (season of 140–160 days). Poor land uses the higher "degraded" norm.
+
+Condition is our own rule: the zone's peak summer NDVI as a percent of its 2018–2026 average. 100% or more is good, 90–99% satisfactory, 80–89% poor, below 80% very poor. The zones, scenes, method and limits are described in [tools/geo](tools/geo/README.md). Zhaiylym is a planning aid, not official advice.
 
 ## Project structure
 
 ```text
-src/planner.js        grazing calculations, no interface code
-src/planner.test.js   tests for the calculations
-src/norms.js          official norms used by the prototype
-src/samplePastures.js fictional demo map
-src/App.jsx           interface
-src/i18n.js           Kazakh, Russian and English text
-public/sw.js          offline mode
-docs/                 research, course concepts and AI use
+src/planner.js      grazing calculations, no interface code
+src/conditions.js   condition of each zone from real NDVI
+src/track.js        where the herd is on each day of the plan
+src/norms.js        official norms
+src/scene/          3D terrain, models and camera
+src/FlatMap.jsx     the same map without 3D, for older devices
+src/data/           zones, places and list of satellite scenes
+public/data/        relief, satellite image and vegetation, 2.3 MB
+public/sw.js        offline mode
+tools/geo/          scripts that build the data from open sources
+docs/               research, course concepts and AI use
 ```
 
-## Open technology
+## Open technology and data
 
-| Part | Technology | License | Status |
-| --- | --- | --- | --- |
-| Interface | React | MIT | In use |
-| Build and tests | Vite, Vitest | MIT | In use |
-| Map | SVG polygons, no map service | Own code | In use |
-| Vegetation data | Copernicus Sentinel-2 | Free and open data | Planned |
+| Part | Source | License |
+| --- | --- | --- |
+| Interface | React | MIT |
+| 3D map | Three.js, no map service or key | MIT |
+| Build and tests | Vite, Vitest | MIT |
+| Fonts | Golos Text, Literata | OFL-1.1 |
+| Relief | Copernicus DEM GLO-30 | Free and open, with attribution |
+| Satellite images | Sentinel-2 L2A, contains modified Copernicus Sentinel data 2018–2026 | Free and open, with attribution |
+| Rivers, peaks, tracks, buildings | © OpenStreetMap contributors | ODbL 1.0 |
 
-The app runs in a modern browser and needs no account, app store or server database.
+The app runs in a modern browser and needs no account, app store or server database. Without WebGL it opens a flat map.
 
 ## Why it is designed as a Digital Public Good
 
@@ -101,9 +121,9 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md), then pick a task from [docs/first-tasks
 
 | Member | GitHub | Role |
 | --- | --- | --- |
-| Bekzat Shaiyrgozha | [bekzatshaiyrgozha](https://github.com/bekzatshaiyrgozha) | Project maintainer |
-| Azim Chingilbayev | [AzimPP1](https://github.com/AzimPP1) | Team member, responsibilities to be confirmed |
+| Bekzat Shaiyrgozha | [bekzatshaiyrgozha](https://github.com/bekzatshaiyrgozha) | Project maintainer, product and code |
+| Azim Chingilbayev | [AzimPP1](https://github.com/AzimPP1) | Research and quality |
 
 ## AI use
 
-Claude Code was used for most of the prototype and documents. See [docs/ai-usage.md](docs/ai-usage.md).
+Claude Code was used for most of the prototype, the map data and the documents. See [docs/ai-usage.md](docs/ai-usage.md).

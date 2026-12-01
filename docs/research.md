@@ -21,6 +21,19 @@ The first three rows are 58.8 million ha, or 73%. The classes come from vegetati
 - Degraded area is reported differently: more than 27 million ha by 2023 (Ministry of Agriculture, cited in [this Atyrau study](https://www.mdpi.com/2071-1050/17/19/8869)) and 48 million ha of degraded land over the past hundred years ([FAO, 2020](https://www.fao.org/europe/news/detail/Kazakhstan-works-toward-securing-precious-pastures-for-future-generations/en)). The definitions differ, so we do not combine them.
 - The same Atyrau study reports hotspots within 3–5 km of water and settlements and up to 40% of productive pasture unused. This is one region, not the whole country.
 
+## Study area: Assy plateau
+
+| Fact | Value | Source |
+| --- | --- | --- |
+| Size of the map | 26 × 20 km | Chosen by us |
+| Elevation | 1,875–3,479 m | Copernicus DEM GLO-30 |
+| Zones | 19, 15,137 ha in total | Calculated, see [tools/geo](../tools/geo/README.md) |
+| Summers compared | 2018–2026 | Sentinel-2 L2A |
+| Weakest summer | 2021: 7 zones poor and 2 very poor | Our calculation |
+| Norms | Mountain pastures of Almaty Region, 140–160 days | Order No. 3-3/332 as amended in 2024 |
+
+Low NDVI in one year can come from weather, grazing or both. The data does not separate them.
+
 ## Competitors and alternatives
 
 | Tool | What it does well | Gap for a Kazakh herder |
@@ -41,11 +54,11 @@ For herding families who need to decide where to graze next, Zhaiylym is an open
 
 | Strengths | Weaknesses |
 | --- | --- |
-| Works offline; three languages; official norms; private by design; open license | Fictional map; four norm rows; not tested with herders; small team; simple model |
+| Real 3D map and nine summers of satellite data; works offline; three languages; official norms; private by design; open license | One area only; own condition rule; zones are not legal borders; not tested with herders; small team |
 
 | Opportunities | Threats |
 | --- | --- |
-| Free Sentinel-2 data; pasture restoration projects; cooperation with akimats and universities | State services may add planning; herders may prefer advice by phone; wrong data could lead to bad decisions |
+| Sentinel-2 covers the whole country, so other areas can be added; pasture restoration projects; cooperation with akimats and universities | State services may add planning; herders may prefer advice by phone; wrong data could lead to bad decisions |
 
 ## Not done yet
 

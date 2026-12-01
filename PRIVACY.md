@@ -1,6 +1,6 @@
 # Privacy and Data Plan
 
-> The prototype has no server and no tracking. The herd and changes are stored only in the browser, and can be downloaded or deleted in the app. The rest of this page is the plan for future versions.
+> The prototype has no server and no tracking. All map data is bundled with the app, so looking at the map sends no request that could reveal a position. The herd and changes are stored only in the browser, and can be downloaded or deleted in the app. The rest of this page is the plan for future versions.
 
 ## Principles
 
