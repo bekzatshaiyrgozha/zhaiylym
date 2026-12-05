@@ -10,13 +10,13 @@ Copyright remains with the project's contributors, and their work is released un
 
 | Name | GitHub | Responsibility |
 | --- | --- | --- |
-| Bekzat Shaiyrgozha | [bekzatshaiyrgozha](https://github.com/bekzatshaiyrgozha) | Project maintainer |
+| Bekzat Shaiyrgozha | [bekzatshaiyrgozha](https://github.com/bekzatshaiyrgozha) | Project maintainer: product, code, data and releases |
 
 ## Team members
 
 | Name | GitHub | Responsibility |
 | --- | --- | --- |
-| Azim Chingilbayev | [AzimPP1](https://github.com/AzimPP1) | To be confirmed |
+| Azim Chingilbayev | [AzimPP1](https://github.com/AzimPP1) | Research and quality: competitors, SWOT, review of Kazakh and Russian text |
 
 This is a team project. Each member describes their own responsibility here.
 
