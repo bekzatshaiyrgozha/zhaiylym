@@ -6,6 +6,8 @@ Zhaiylym ("pasture" in Kazakh) is a free, open source grazing planner that works
 
 > **Project status: working prototype.** One real area is included: the Assy plateau in Almaty Region, 26 × 20 km. Relief, satellite images, nine summers of vegetation data, rivers and peaks are real. The herd is an example. The zones are calculated by us and are **not legal pasture borders**. A rangeland specialist has not checked the model.
 
+**Try it:** [zhaiylym.vercel.app](https://zhaiylym.vercel.app). Open it once with internet; after that it works offline.
+
 ## Problem
 
 - In 2024, satellite monitoring covered 80.2 million ha of pasture in Kazakhstan. About **73%** of it had no vegetation or was in poor or very poor condition ([Bureau of National Statistics, Table 3](docs/research.md#problem-data)).
@@ -121,8 +123,8 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md), then pick a task from [docs/first-tasks
 
 | Member | GitHub | Role |
 | --- | --- | --- |
-| Bekzat Shaiyrgozha | [bekzatshaiyrgozha](https://github.com/bekzatshaiyrgozha) | Project maintainer, product and code |
-| Azim Chingilbayev | [AzimPP1](https://github.com/AzimPP1) | Research and quality |
+| Bekzat Shaiyrgozha | [bekzatshaiyrgozha](https://github.com/bekzatshaiyrgozha) | Project maintainer: product, code, data and releases |
+| Azim Chingilbayev | [AzimPP1](https://github.com/AzimPP1) | Research and quality: competitors, SWOT, review of Kazakh and Russian text |
 
 ## AI use
 
